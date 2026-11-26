@@ -96,6 +96,7 @@ Garantir que todos retornam dado limpo ou null, e não result do pg
 - colocar anuncios
 - ver se pode apagar pastas do desktop mudando a referencia delas pro local
 - responder mensagens no support como support mesmo e nao como email
+- ver esse monte de docs que tem
 
 ### Fase 3: Testes
 - testes de carga

@@ -1,0 +1,21 @@
+.account-deletion-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.account-deletion-confirmation input[type="checkbox"] {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    accent-color: var(--accent-danger);
+}
+
+.account-deletion-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -5,6 +5,8 @@ import { confirmarExclusaoConta } from "../api/profileApi"
 import { removeToken } from "../utils/auth"
 import AppFooter from '../components/AppFooter'
 import FullLogo from '../assets/icons/full_logo.png'
+import './Auth.css'
+import './DeleteAccount.css'
 
 export default function DeleteAccount() {
     const [searchParams] = useSearchParams()
@@ -121,7 +123,7 @@ export default function DeleteAccount() {
                                     onSubmit={handleSubmit}
                                     aria-busy={loading}
                                 >
-                                    <label>
+                                    <label className="account-deletion-confirmation">
                                         <input
                                             type="checkbox"
                                             checked={confirmado}
@@ -131,12 +133,14 @@ export default function DeleteAccount() {
                                             disabled={loading || !tokenValido}
                                             required
                                         />
-                                        {' '}Entendo que minha conta,
-                                        tarefas e notas serão excluídas.
+                                        <span>
+                                            Entendo que minha conta,
+                                            tarefas e notas serão excluídas.
+                                        </span>
                                     </label>
 
                                     <button
-                                        className="btn-danger"
+                                        className="btn-danger account-deletion-submit"
                                         type="submit"
                                         disabled={
                                             loading ||

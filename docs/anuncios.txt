@@ -1,56 +1,27 @@
-﻿Estado atual
-- Anúncios adiados: primeiro suporte, exclusão de conta e privacidade.
-- Renovação automática da hospedagem Hostinger desativada; ativa até 04/10/2027. Evitada cobrança de R$ 779,88 por 12 meses.
-- Domínio mygmanager.com.br continua na Hostinger, com renovação separada ativa. Email gratuito oferecido era teste de um mês; não contratar plano pago.
-- Cloudflare Free: aguardando propagação/reconhecimento dos novos nameservers. Ativação ainda NÃO confirmada.
-- Novos: damon.ns.cloudflare.com e paige.ns.cloudflare.com. Anteriores: pixel.dns-parking.com e byte.dns-parking.com.
-- Site/API continuam na Vercel, banco no Neon e envio de autenticação no Resend.
-- Usuário conseguiu entrar no dashboard durante a transição; demais fluxos ainda não validados.
+Pendências antes da publicidade
 
-Próximas ações: DNS e suporte
-1. Aguardar status Active na Cloudflare; consultar “Check nameservers now”. Painel estimou 1–2 horas, podendo levar até 24 horas.
-2. Conferir raiz, www e api em DNS only (nuvens cinza), registros importados e estado do DNSSEC. Não ativar proxy nem restringir a origem a IPs Cloudflare neste fluxo.
-3. Após ativação, validar site, API, login/refresh e entrega de emails de autenticação.
-4. Em Email / Email Routing, verificar a caixa de destino e criar support@mygmanager.com.br encaminhando para o email atual do desenvolvedor.
-5. Conferir registros solicitados antes de ativar; preservar DKIM resend._domainkey, TXT/MX de send e _dmarc. Não sobrescrever SPF sem conferir nome e finalidade.
-6. Testar recebimento a partir de outra caixa e repetir teste do Resend; só então divulgar o suporte.
-- Encaminhamento gratuito não é caixa postal própria. Respostas pela caixa atual usam seu endereço atual; envio como support@ exige configuração separada.
-- Não precisamos transferir o registro do domínio nem hospedar o app na Cloudflare.
+1. Aplicar o script de exclusão de conta no banco do ambiente correspondente e validar o fluxo completo: solicitação por email, confirmação, remoção dos dados relacionados e encerramento das sessões. A implementação da aplicação já está pronta; falta a validação com o banco atualizado.
+2. Publicar o contato support@mygmanager.com.br nos locais apropriados do aplicativo e dos documentos.
+3. Inventariar os dados coletados e os fornecedores utilizados; definir e documentar retenção, exclusão e tratamento dos backups conforme o funcionamento real do projeto.
+4. Redigir e publicar Política de Privacidade, Termos de Uso e informações sobre cookies, acessíveis sem login e com links no aplicativo. Incluir suporte, exclusão de conta e serviços de terceiros; revisar o conteúdo ao integrar publicidade.
+5. Verificar os requisitos de privacidade e consentimento dos países que serão atendidos e do fornecedor de anúncios escolhido.
 
-DNS de referência
-- Importados 7 registros: A raiz 216.198.79.1; CNAME www e api; TXT send, _dmarc e resend._domainkey; MX send.
-- www: 570394b63079a744.vercel-dns-017.com; api: 09a7ae39bfe8781b.vercel-dns-017.com.
-- Hostinger tinha também ALIAS @ para o destino de api, não copiado. Mantido A raiz; Vercel mostrava Valid Configuration antes da troca.
-- Conferir valores completos nos painéis; esta lista não substitui backup da zona DNS.
+Preparação dos anúncios
 
-Pendência do console
-- Dashboard abriu, mas apareceram GSI “Provided button width is invalid: 100%” e mensagens Cross-Origin-Opener-Policy sobre window.postMessage.
-- Investigar botão Google e headers/fluxo de popup, reproduzindo login. Causa e impacto não diagnosticados; não atribuir ao DNS nem alterar headers apenas para silenciar mensagens.
+1. Conferir os requisitos atuais do Google AdSense, inclusive a elegibilidade e a avaliação de páginas que exigem login. Definir como apresentar o site para análise sem expor dados reais de usuários.
+2. Preparar o site e solicitar aprovação no AdSense; obter os identificadores reais necessários para a integração.
+3. Implementar as preferências de publicidade conforme os requisitos aplicáveis: aceitar, recusar e revisar a escolha. A recusa não deve bloquear o uso do produto; scripts opcionais devem respeitar a escolha.
+4. Prototipar um bloco manual lateral no dashboard web, identificado como “Publicidade”, apenas em telas com espaço suficiente. Preservar temas e responsividade, sem sobreposição, pop-up ou acompanhamento da rolagem.
+5. Integrar o script sem duplicação e prever uma forma de desligar os anúncios. Preferir anúncios não personalizados e revisar a configuração e os scripts para não enviar conta, tarefas ou notas para segmentação.
+6. Publicar frontend/public/ads.txt com os dados reais fornecidos pelo AdSense, conforme as instruções da plataforma.
 
-Prioridades antes da publicidade
-1. Concluir suporte e publicar contato.
-2. Implementar exclusão de conta com confirmação de identidade local/Google, remoção dos dados relacionados e revogação de sessões; conferir FKs, logs e backups.
-3. Inventariar dados e fornecedores; definir retenção e exclusão reais.
-4. Publicar Política de Privacidade, informações de cookies e Termos de Uso acessíveis sem login. Não prometer recursos ou prazos ainda inexistentes.
-5. Preparar preferências: aceitar, recusar e revisar publicidade opcional; recusa impede carregar scripts e não bloqueia o produto.
-- Pretensão de atender público internacional: verificar requisitos conforme os países atendidos.
+Validação antes de publicar
 
-Decisões de anúncios
-- Objetivo: aprender integração; receita eventual tem baixa prioridade.
-- Apenas dashboard web. Android fica para depois da publicação na Play Store.
-- Avaliar AdSense, sujeito à aprovação e elegibilidade de páginas privadas; não fornecer acesso a dados reais dos usuários ao crawler.
-- Começar com um bloco manual lateral identificado como “Publicidade”, somente em telas com espaço. Entre seções fica para depois.
-- Sem sobreposição, pop-up, botão X ou acompanhamento da rolagem inicialmente; preservar estilo e responsividade.
-- Sem anúncio, com bloqueador ou recusa: manter experiência atual. Não carregar bloco em telas estreitas.
-- Preferir anúncios não personalizados e minimizar dados, sem prometer coleta zero. Não enviar conta, tarefas ou notas para segmentação; revisar scripts de terceiros em páginas privadas.
-- Google será fornecedor, não único anunciante. Existem bloqueios de anúncios/categorias, mas não seleção prévia garantida de cada peça.
-- Após pré-requisitos: prototipar layout, integrar script sem duplicação, prever desligamento e publicar frontend/public/ads.txt com dados reais do fornecedor.
-- Verificar consentimento, navegação, bloqueadores, ausência de anúncio, desempenho e temas. Não clicar em anúncios reais próprios para testar.
-- Piloto não exige inicialmente tabelas ou backend próprio de publicidade.
+1. Testar consentimento, recusa e alteração de preferências, incluindo quando os scripts são carregados.
+2. Conferir navegação, temas, telas estreitas e desempenho. Com bloqueador ou sem anúncio disponível, manter o uso normal do dashboard.
+3. Validar o fluxo de login Google e investigar os avisos já observados: “Provided button width is invalid: 100%” e Cross-Origin-Opener-Policy relacionado a window.postMessage. Confirmar impacto antes de alterar headers.
+4. Conferir a integração pelas ferramentas do fornecedor, sem clicar nos próprios anúncios reais.
 
-Continuidade
-- Desenvolvedor implementa com orientação; editar somente no escopo autorizado. Não fazer commit, push ou deploy sem pedido.
-- Este documento é contexto, não o ads.txt público.
-- Cloudflare: https://developers.cloudflare.com/email-service/get-started/route-emails/
-- AdSense: https://support.google.com/adsense/answer/180609 e https://support.google.com/adsense/answer/1348695
-- ANPD: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais
+Etapa futura
+
+- Avaliar publicidade no Android após a publicação na Play Store.
