@@ -1,5 +1,20 @@
 const { rateLimit, ipKeyGenerator } =  require('express-rate-limit')
 
+// Aceite dos termos necessários
+exports.accountAcceptanceLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req) => `user:${req.userId}`,
+    message: {
+        error: {
+            code: 'ACCOUNT_ACCEPTANCE_RATE_LIMIT_EXCEEDED',
+            message: 'Muitas tentativas. Tente novamente em uma hora.'
+        }
+    }
+})
+
 exports.authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // Intervalo de tempo de 15 minutos
     limit: 20, // Máximo de 20 requisições

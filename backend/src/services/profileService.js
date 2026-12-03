@@ -8,6 +8,21 @@ const { gerarTokenExclusao, gerarHashTokenExclusao, gerarExpiracaoExclusao } = r
 const { enviarEmailExclusaoConta, enviarEmailVerificacao } = require('../utils/EmailService')
 const bcrypt = require("bcryptjs")
 const AppError = require("../utils/AppError")
+const { TERMOS_VERSAO } = require('../config/legalDocuments')
+
+exports.buscarStatusAceites = async (usuarioId) => {
+    const aceite = await userRepository.buscarAceiteConta(usuarioId, TERMOS_VERSAO)
+
+    return { termosVersao: TERMOS_VERSAO, aceitesPendentes: !aceite }
+}
+
+exports.registrarAceites = async (usuarioId, dados) => {
+    const { termosVersao } = userValidators.validarAceitesConta(dados)
+
+    await userRepository.registrarAceiteConta( usuarioId, termosVersao )
+
+    return { termosVersao, aceitesPendentes: false }
+}
 
 function validarUsuarioEncontrado (usuario) {
     if (!usuario) {

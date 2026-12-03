@@ -1,5 +1,26 @@
 const profileService = require("../services/profileService")
 
+// Lida com termos necessários para uso da conta
+exports.buscarStatusAceites = async (req, res, next) => {
+    try {
+        const resposta = await profileService.buscarStatusAceites(req.userId)
+
+        res.json(resposta)
+    } catch (error) {
+        next(error)
+    }
+}
+
+exports.registrarAceites = async (req, res, next) => {
+    try {
+        const resposta = await profileService.registrarAceites(req.userId, req.body )
+
+        res.json(resposta)
+    } catch (error) {
+        next(error)
+    }
+}
+
 // Dados do usuário
 exports.me = async(req,res,next) => {
     try{

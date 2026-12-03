@@ -1,5 +1,28 @@
 const pool = require('../database/db')
 
+// Aceite dos termos necessários
+exports.buscarAceiteConta = async (usuarioId, termosVersao) => {
+    const result = await pool.query(
+        `SELECT termos_versao, termos_aceitos_em, maioridade_declarada_em
+         FROM account_acceptances
+         WHERE usuario_id = $1
+           AND termos_versao = $2`,
+        [usuarioId, termosVersao]
+    )
+
+    return result.rows[0] || null
+}
+
+exports.registrarAceiteConta = async (usuarioId, termosVersao) => {
+    await pool.query(
+        `INSERT INTO account_acceptances (usuario_id, termos_versao)
+         VALUES ($1, $2)
+         ON CONFLICT (usuario_id, termos_versao)
+         DO NOTHING`,
+        [usuarioId, termosVersao]
+    )
+}
+
 exports.registrarUsuario = async (nome, email, senha) => {
     const result = await pool.query(
         `INSERT INTO usuarios (nome, email, senha, email_verificado, provider)

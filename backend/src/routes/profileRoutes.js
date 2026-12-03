@@ -5,6 +5,8 @@ const profileController = require('../controllers/profileController')
 const rateLimitMiddleware =  require('../middleswares/rateLimitMiddleware')
 const authMiddleware = require('../middleswares/authMiddleware')
 
+router.post('/aceites', authMiddleware, rateLimitMiddleware.accountAcceptanceLimiter, profileController.registrarAceites)
+router.get('/aceites', authMiddleware, profileController.buscarStatusAceites)
 router.get("/me", authMiddleware, profileController.me)
 router.patch('/nome', authMiddleware, rateLimitMiddleware.profileNameLimiter, profileController.atualizarNome)
 router.patch('/email', authMiddleware, rateLimitMiddleware.emailLimiter, profileController.atualizarEmail)

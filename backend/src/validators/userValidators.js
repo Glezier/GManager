@@ -1,5 +1,6 @@
 const validator = require('validator')
 const AppError = require("../utils/AppError")
+const { TERMOS_VERSAO } = require('../config/legalDocuments')
 
 // Limites para campos do usuário
 exports.LIMITES_USUARIO = {
@@ -8,6 +9,44 @@ exports.LIMITES_USUARIO = {
     email: 120,
     senha_minima: 8,
     senha_maxima: 50
+}
+
+exports.validarAceitesConta = (dados) => {
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)){
+        throw new AppError(
+            'Dados de aceitação inválidos',
+            400,
+            'VALIDATION_ERROR'
+        )
+    }
+
+    if (dados.maiorDeIdade !== true){
+        throw new AppError(
+            'É necessário declarar que possui 18 anos ou mais.',
+            400,
+            'AGE_DECLARATION_REQUIRED'
+        )
+    }
+
+    if (dados.aceitouTermos !== true) {
+        throw new AppError(
+            'É necessário aceitar os Termos de Uso.',
+            400,
+            'TERMS_ACCEPTANCE_REQUIRED'
+        )
+    }
+
+    if (dados.termosVersao !== TERMOS_VERSAO) {
+        throw new AppError(
+            'Os Termos foram atualizados. Recarregue a página e revise o documento.',
+            409,
+            'TERMS_VERSION_OUTDATED'
+        )
+    }
+
+    return {
+        termosVersao: TERMOS_VERSAO
+    }
 }
 
 exports.validarNome = (nome) => {
