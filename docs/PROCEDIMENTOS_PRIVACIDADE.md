@@ -43,7 +43,7 @@ Fonte: [Comunicação de incidentes de segurança — ANPD](https://www.gov.br/a
 
 ## Limpeza de registros de tokens
 
-Regra aprovada para implementação futura: eliminar registros de tokens que perderam a validade de uso em até 30 dias após expiração, utilização ou revogação, considerando o primeiro evento que os torne inválidos.
+Regra aprovada para a versão 1.1, ainda não implementada: eliminar registros de tokens que perderam a validade de uso em até 30 dias após expiração, utilização ou revogação, considerando o primeiro evento que os torne inválidos. A política da versão 1.0 não promete esse prazo de limpeza. A validação de validade e o bloqueio de reutilização permanecem requisitos atuais, não adiados para a 1.1.
 
 A regra abrange os fluxos de renovação de sessão, recuperação de senha, verificação ou troca de email e confirmação de exclusão da conta, respeitando as particularidades das tabelas. Não encurtar a validade de um token ainda utilizável apenas por ter sido criado há 30 dias e não prolongar sua validade em função da retenção do registro.
 
@@ -67,9 +67,9 @@ Avaliação documental de 28/11/2026. A minuta pública foi simplificada; retira
 
 O enquadramento inicial do item 6 está redigido na política. A avaliação de legítimo interesse para logs deve ser registrada antes de concluir que cada categoria está justificada. A classificação de dados sensíveis inseridos livremente em tarefas e notas permanece uma questão específica de enquadramento, sem leitura preventiva desses conteúdos. Não considerar essa avaliação concluída pela aprovação da redação.
 
-### Proposta inicial de condição de idade
+### Condição de idade aprovada
 
-Recomendação para avaliação do desenvolvedor: manter o serviço destinado a maiores de 18 anos e implementar aviso destacado acompanhado de uma confirmação obrigatória, desmarcada por padrão. Texto proposto: “Declaro ter 18 anos ou mais.” Aplicar também quando o login Google criar uma conta, sem impor uma verificação nova a cada login. Registrar a declaração e a versão dos Termos no momento da criação da conta, com validação pelo backend. A interface e a validação ainda não foram implementadas nesta tarefa.
+Decisão aprovada: serviço destinado a maiores de 18 anos, com autodeclaração no cadastro. A implementação está listada na seção final de desenvolvimento; não considerar o controle disponível antes de concluí-la.
 
 Não coletar inicialmente CPF, documento de identidade, data de nascimento completa ou imagens para essa finalidade. A confirmação é uma declaração do usuário, não uma comprovação independente de idade. Essa é uma proposta proporcional inicial de produto, e não uma conclusão de que autodeclaração satisfaz qualquer obrigação legal aplicável.
 
@@ -94,23 +94,70 @@ Esta tabela é interna e registra o resultado da pesquisa; os prazos aplicáveis
 | Serviço ou categoria | Informação verificada | O que falta definir ou conferir |
 | --- | --- | --- |
 | Logs de execução da Vercel | A documentação informa retenção consultável de uma hora no Hobby, um dia no Pro e períodos diferentes para outros planos ou complementos. | Plano efetivamente utilizado, complementos, exportações e outras categorias de logs, como segurança. Não generalizar esse prazo para todos os dados tratados pela Vercel. |
-| Histórico de restauração do Neon | A janela de restauração é configurável e depende do plano. Branches do banco também podem preservar cópias de dados. | Janela efetiva do projeto, branches existentes, snapshots ou exportações e procedimento para evitar reintroduzir dados excluídos ao restaurar uma cópia. |
+| Histórico de restauração do Neon | Janela de 6 horas conferida pelo desenvolvedor em 03/12/2026, aplicada a todas as branches do projeto. | Região, plano, branches com dados reais, snapshots/exportações e procedimento para evitar reintroduzir dados excluídos ao restaurar uma cópia. A janela não limita a conservação de cópias independentes. |
 | Emails e logs do Resend | A documentação informa 30 dias para emails e logs nos planos Free, Pro e Scale, com condições próprias para Enterprise. | Plano e condições efetivos, eventuais exportações e outras categorias de dados com prazos próprios. Esse período não é o prazo de validade dos links enviados. |
-| Mensagens no Gmail do suporte | Mensagens movidas para a Lixeira são removidas automaticamente dela após 30 dias, salvo exclusão permanente anterior. | Prazo para manter atendimentos na caixa e rotina de limpeza. Os 30 dias começam ao mover a mensagem para a Lixeira, não ao recebê-la, e não descrevem todas as etapas internas de eliminação do Google. |
+| Mensagens no Gmail do suporte | Prazo aprovado pelo projeto: até 30 dias após o encerramento do atendimento comum. A Lixeira do Gmail tem um prazo próprio e não deve acrescentar 30 dias à regra. | Operar a rotina manual descrita abaixo, com exclusão permanente no prazo e exceções documentadas. Isso não descreve todas as etapas internas de eliminação do Google. |
 | Encaminhamento pelo Cloudflare | O serviço recebe, verifica e encaminha mensagens conforme as regras de Email Routing. | Prazos aplicáveis aos registros de encaminhamento e eventuais outras configurações utilizadas. Não presumir inexistência de tratamento ou de registros por ser um serviço de encaminhamento. |
 | Tokens no banco da aplicação | A validade é conferida pelos fluxos de autenticação e confirmação. Regra aprovada: remover registros inválidos em até 30 dias após expiração, uso ou revogação, conforme o primeiro evento que os invalide. | Implementar e validar a rotina, conferir as tabelas abrangidas e a necessidade de registros mínimos para segurança, sem conservar tokens utilizáveis. Não publicar a regra como comportamento atual antes dessa validação. |
 
 Fontes: [retenção dos logs de execução da Vercel](https://vercel.com/docs/logs/runtime), [histórico de restauração no Neon](https://neon.com/blog/new-usage-based-pricing), [retenção no Resend](https://resend.com/security/gdpr), [exclusão de mensagens no Gmail](https://support.google.com/mail/answer/7401?hl=pt-BR) e [ciclo de mensagens no Cloudflare](https://developers.cloudflare.com/email-service/concepts/email-lifecycle/).
 
-### Verificações que ainda impedem considerar a minuta pronta para publicar
+## Pesquisa complementar de transferências internacionais
 
-- Implementar e validar a limpeza de registros de tokens em até 30 dias após perderem validade de uso. A redação desse prazo na minuta descreve a regra aprovada para a versão 1.0, não uma rotina já executada.
-- Confirmar o plano e os prazos aplicáveis aos logs, a região e a janela de restauração do Neon, as branches e cópias existentes e as condições dos demais fornecedores. Fixar no texto público os critérios específicos que resultarem dessa conferência.
-- Definir o prazo de conservação das mensagens de suporte. A proposta anterior de 90 dias após encerrar um atendimento ainda não foi aprovada; não apresentá-la como regra vigente.
-- Conferir os destinos e os mecanismos de transferência internacional aplicáveis, incluindo as informações de transparência exigidas. Os links públicos dos fornecedores não substituem essa verificação nem comprovam a adoção de garantias contratuais pelo projeto.
+Consulta pública concluída em 03/12/2026 para os fornecedores identificados. Conclusão limitada às fontes públicas: não confirma configurações privadas, contratos efetivamente aplicáveis à conta nem regularidade jurídica de todas as transferências.
+
+| Fornecedor | Destinos e garantias declarados | Resultado para o projeto |
+| --- | --- | --- |
+| Resend | Armazena mensagens, logs e outros dados de clientes nos EUA. A região de envio não muda o armazenamento. Declara DPA com cláusulas europeias e DPF para os fluxos abrangidos; informa expressamente que não assina cláusulas específicas LGPD/ANPD. | Destino principal identificado. Mecanismo aplicável à transferência brasileira permanece pendente de avaliação; não afirmar que cláusulas europeias resolvem automaticamente esse requisito. |
+| Vercel | DPA prevê instalações principais nos EUA e processamento nos demais países em que opera ou possui subprocessadores, com mecanismos contratuais para os fluxos previstos. | `gru1` não comprova residência exclusiva no Brasil. Conferir versão contratual aplicável e garantia para o fluxo brasileiro. |
+| Neon / Databricks | Região do projeto define a localização principal do banco. Termos atuais remetem ao contrato e DPA da Databricks e identificam subprocessadores, incluindo Grafana Labs nos EUA. O DPA público consultado descreve cláusulas europeias para os fluxos definidos como transferências restritas. | Confirmar região no painel, contrato aplicável à conta e acessos/subprocessamento internacional. Não usar automaticamente o antigo DPA Neon como prova do contrato atual. |
+| Google Identity Services e Gmail | Política informa servidores e processamento internacionais. Página de estruturas jurídicas descreve decisões de adequação e outros mecanismos, inclusive DPF para origens abrangidas. | Não foi identificada residência exclusiva para o Gmail comum ou login usados aqui. Não tratar conta Gmail gratuita como contratação automática de Google Workspace ou de seu DPA. Confirmar enquadramento do fluxo brasileiro. |
+| Cloudflare Email Routing | Política informa armazenamento principalmente nos EUA e EEE e acessos globais. DPA descreve cláusulas e salvaguardas para transferências abrangidas, incluindo as europeias. | Não foi comprovada residência específica das mensagens nem garantia contratual brasileira para esta conta. Conferir condições do Email Routing e contrato aplicável. |
+
+Fontes consultadas: [Resend — GDPR e localização](https://resend.com/security/gdpr/), [DPA Vercel](https://vercel.com/legal/dpa), [termos atuais Neon](https://neon.com/platform-terms), [DPA Databricks](https://www.databricks.com/legal/dpa), [privacidade Google](https://policies.google.com/privacy?hl=pt-BR), [estruturas Google](https://policies.google.com/privacy/frameworks?hl=pt-BR), [privacidade Cloudflare](https://www.cloudflare.com/privacypolicy/) e [DPA Cloudflare](https://www.cloudflare.com/cloudflare-customer-dpa/).
+
+Próxima ação documental: obter e guardar as versões contratuais aplicáveis à conta e solicitar esclarecimento aos fornecedores quando o mecanismo brasileiro não estiver identificado. Aplicar a análise ao fluxo concreto, incluindo transferências subsequentes; não concluir pela proibição ou regularidade somente pela ausência de cláusula encontrada na pesquisa. A ANPD informa que cláusulas estrangeiras não são automaticamente equivalentes às brasileiras: [transferências internacionais](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados/international-affairs).
+
+Revisão complementar de 03/12/2026: o DPA público da Vercel consultado declara aplicabilidade aos planos Pro e Enterprise. Não presumir sua aplicação a uma conta Hobby; conferir o plano e as condições efetivas antes de apontá-lo como garantia adotada pelo projeto. A divulgação dos destinos na política foi ampliada, mas a base jurídica e as garantias das transferências brasileiras continuam pendentes de confirmação. Não substituir essa análise por um checkbox genérico de aceitação dos Termos ou da Política.
+
+## Retenção do suporte
+
+Prazo aprovado: mensagens e anexos de atendimentos comuns por até 30 dias após o encerramento, além do período em que o atendimento estiver aberto. Registrar o encerramento e revisar semanalmente os prazos, eliminando os itens antes de ultrapassarem 30 dias. Ao encerrar, remover anexos desnecessários; não conservar duplicatas fora da caixa de suporte.
+
+Excluir permanentemente da caixa e da Lixeira no prazo, em vez de simplesmente mover para a Lixeira e acrescentar seus 30 dias. Isso não comprova eliminação instantânea de todas as cópias internas do Google. Em casos excepcionais, conservar apenas os dados necessários, registrar motivo, responsável, prazo de revisão e acessos. A rotina é manual e deve estar operacional na publicação da política.
+
+## Conferência da recuperação no Neon e backups
+
+No projeto de produção, consultar e registrar, sem alterar configurações:
+- Plano da conta e região principal do projeto (Settings / General ou visão geral).
+- Settings > Postgres > History window: valor efetivo de retenção do histórico para Instant restore. Em interfaces anteriores, procurar Settings / Instant restore ou Restore window.
+- Branches: listar quais contêm dados reais, sua origem e necessidade de conservação. Expirar o histórico não apaga uma cópia mantida em outra branch.
+- Snapshots, exportações e outros backups existentes e seus prazos. Definir como reaplicar exclusões antes de recolocar uma restauração em serviço.
+
+Conferência recebida em 03/12/2026: janela de 6 horas aplicada a todas as branches do projeto. Não foi solicitada mudança dessa configuração. Registrar também plano, região e cópias existentes, sem credenciais ou dados pessoais. Fonte: [History window — Neon](https://neon.com/docs/postgres/backup-restore/history-window). A janela é configuração do projeto e não se confunde com intervalo de cópias externas.
+
+Backup externo no Drive: planejado para a versão 1.1, ainda não implementado. O arquivo `docs/BACKUP_AUTOMATICO_DRIVE.txt` prevê execução a cada 3 dias e retenção de arquivos por 10 dias. Não foi aprovada mudança para 5 dias. Antes de ativar, definir proteção, acesso, limpeza também no Drive/Lixeira, falhas do agendamento e restauração sem reintroduzir dados excluídos. Esses prazos planejados não são garantias atuais nem substituem a janela do Neon.
+
+## Pendências documentais e operacionais
+
+- Confirmar plano e prazos aplicáveis aos logs, região do Neon, branches e cópias existentes e condições dos demais fornecedores. A janela de histórico de 6 horas já foi conferida e registrada na política. Atualizar os demais critérios públicos conforme as verificações.
+- Colocar em prática a rotina manual de retenção do suporte por até 30 dias após o encerramento.
+- Concluir a conferência contratual dos mecanismos de transferência e a transparência do item 11 da política, conforme o resultado da pesquisa acima. A pesquisa pública está concluída; as verificações específicas da conta e o enquadramento não estão.
 - Completar as avaliações de legítimo interesse e de tratamento de dados sensíveis descritas acima.
-- Validar o fluxo de exclusão com o banco atualizado e executar a preparação operacional de incidentes.
-- Avaliar a proposta de idade, implementar o cadastro correspondente e conferir sua suficiência diante do acesso provável por menores e das exigências aplicáveis.
-- Implementar páginas públicas, versionamento e aceitação dos Termos; definir a comunicação de mudanças relevantes. A versão 1.0 só terá data quando estiver pronta para publicação.
+- Executar a preparação operacional de incidentes e conferir a suficiência da condição de idade diante do acesso provável por menores e das exigências aplicáveis.
 
 As referências de pesquisa e tabelas de configuração ficam neste documento interno. A política pode manter links de consulta úteis aos usuários, sem anexar toda a documentação técnica dos fornecedores.
+
+## Desenvolvimento pendente
+
+### Antes da publicação da versão 1.0
+
+- Desenvolvedor informou alinhamento dos schemas e ambientes e conclusão dos testes de exclusão manual em dev. Antes do deploy, conferir o SQL necessário em produção e os checks da versão a publicar. Esses resultados foram relatados pelo desenvolvedor, não reproduzidos nesta revisão documental.
+- Implementar aviso e checkbox obrigatório, desmarcado por padrão: “Declaro ter 18 anos ou mais.” Aplicar também à criação pelo Google, sem repetir em cada login. Validar no backend e registrar declaração, data e versão dos Termos; definir o tratamento das contas existentes sem inventar aceites anteriores. Não coletar documentos ou biometria inicialmente.
+- Publicar Política de Privacidade e Termos em rotas públicas, com links antes/depois do login, versão e data real. Guardar versões anteriores, implementar a aceitação dos Termos e definir a comunicação de alterações relevantes. Este documento de procedimentos permanece interno.
+- Conferir a interface para não afirmar controles ainda não entregues e executar lint, build e testes proporcionais antes do deploy.
+
+### Versão 1.1
+
+- Implementar e testar limpeza periódica dos registros inválidos de tokens, conforme a regra de 30 dias descrita acima, com acompanhamento de falhas. Não adiar validação de expiração e bloqueio de reutilização.
+- Implementar backup externo no Drive, proteção, retenção e teste de restauração conforme o plano revisado. Publicar mudanças de tratamento antes de ativá-las quando necessário; não anunciar a rotina como existente antecipadamente.

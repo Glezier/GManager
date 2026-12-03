@@ -129,9 +129,11 @@ Os dados da conta, das tarefas e das notas são mantidos para disponibilizar o s
 
 Após a confirmação da exclusão da conta, essas informações serão removidas do banco de dados ativo. A exclusão não remove automaticamente mensagens já enviadas por email, informações exportadas pelo próprio usuário ou eventuais cópias de segurança.
 
-Registros de tokens expirados, utilizados ou revogados são eliminados em até 30 dias após perderem a validade de uso. Esse prazo de conservação não prolonga a validade do token e não adia a exclusão dos dados vinculados quando a conta é excluída.
+Registros técnicos e cópias de segurança podem permanecer pelos períodos aplicáveis aos serviços de infraestrutura e às configurações utilizadas, para diagnóstico de falhas, segurança e recuperação do serviço. A conservação deve se limitar ao necessário para essas finalidades e às hipóteses legalmente aplicáveis.
 
-Registros técnicos e cópias de segurança podem permanecer pelos períodos aplicáveis aos serviços de infraestrutura e às configurações utilizadas, para diagnóstico de falhas, segurança e recuperação do serviço. Mensagens de suporte são conservadas conforme a necessidade de atendimento e de tratamento das solicitações relacionadas. A conservação deve se limitar ao necessário para essas finalidades e às hipóteses legalmente aplicáveis.
+O histórico de recuperação do banco no Neon está configurado para 6 horas, conforme conferência de 03/12/2026. Esse período se refere ao histórico de alterações e não representa um prazo único de eliminação de todas as cópias: outras branches, snapshots ou exportações, quando existentes, possuem conservação própria. Backups externos no Google Drive ainda não estão implementados nesta versão.
+
+Mensagens e anexos de atendimentos comuns de suporte são conservados durante o atendimento e por até 30 dias após seu encerramento. Informações estritamente necessárias poderão ser mantidas por mais tempo quando houver justificativa específica, como cumprimento de obrigação legal ou exercício regular de direitos, com acesso restrito e pelo período necessário à finalidade.
 
 O usuário pode solicitar informações sobre os períodos de conservação e a eliminação de seus dados pelo email support@mygmanager.com.br.
 
@@ -140,6 +142,8 @@ O usuário pode solicitar informações sobre os períodos de conservação e a 
 O My GManager é operado no Brasil e pode ser acessado de outros países. A disponibilidade de acesso internacional não afasta a aplicação de normas de proteção de dados de outras jurisdições quando seus requisitos de incidência forem atendidos.
 
 Os serviços de infraestrutura, autenticação e email utilizados pelo My GManager podem envolver armazenamento, processamento ou acesso a dados pessoais fora do Brasil, conforme a localização e a operação dos fornecedores.
+
+O Resend informa armazenar dados de emails transacionais nos Estados Unidos, incluindo conteúdo das mensagens e registros de entrega. A Vercel prevê processamento nos Estados Unidos e em outros países de operação de seus serviços e subprocessadores. A Cloudflare informa armazenamento principalmente nos Estados Unidos e no Espaço Econômico Europeu e operações globais. O Google utiliza infraestrutura internacional para os serviços de identidade e email. A localização principal do banco Neon depende da região do projeto; ela não determina, isoladamente, todos os locais de acesso e subprocessamento. Essas informações descrevem as operações declaradas pelos fornecedores, não uma lista exaustiva de destinos de cada requisição.
 
 A realização de transferências internacionais deve observar as condições previstas na LGPD e na regulamentação da ANPD. A utilização do aplicativo não representa, por si só, consentimento específico para uma transferência que dependa dessa autorização.
 

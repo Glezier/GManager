@@ -98,6 +98,7 @@ Garantir que todos retornam dado limpo ou null, e não result do pg
 - responder mensagens no support como support mesmo e nao como email
 - ver esse monte de docs que tem
 - avaliar casos de perda de acesso a email de usuarios possivelmente com revalidação no sistema
+- JA TA NO BANCO CAMPOS DE EXCLUSAO DE CONTA APOS UM ANO SEM ATIVIDADE, FALTA IMPLEMENTAR ISSO
 
 ### Fase 3: Testes
 - testes de carga
