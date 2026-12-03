@@ -29,6 +29,7 @@ export default function Profile(){
     const [erroForm, setErroForm] = useState("")
     const [sucesso, setSucesso] = useState("")
     const [feedbackFixo, setFeedbackFixo] = useState(false)
+    const [mostrarFeedbackExclusao, setMostrarFeedbackExclusao] = useState(true)
 
     const [editando, setEditando] = useState(null)
     const [nomeEditado, setNomeEditado] = useState("")
@@ -287,8 +288,19 @@ export default function Profile(){
 
     const solicitarExclusaoMutation = useMutation({
         mutationFn: solicitarExclusaoConta,
+        onMutate: () => setMostrarFeedbackExclusao(true),
         retry: false // Não reenviar e gerar novo token
     })
+
+    useEffect(() => {
+        if (!solicitarExclusaoMutation.isSuccess && !solicitarExclusaoMutation.isError) {
+            return
+        }
+
+        const timer = setTimeout(() => setMostrarFeedbackExclusao(false), 2500)
+
+        return () => clearTimeout(timer)
+    }, [solicitarExclusaoMutation.isSuccess, solicitarExclusaoMutation.isError])
 
     async function handleLogout(){
         try{
@@ -752,7 +764,7 @@ export default function Profile(){
                                     </button>
                                 </div>
 
-                                <section aria-labelledby="exclusao-conta-titulo">
+                                <section className="profile-account-deletion" aria-labelledby="exclusao-conta-titulo">
                                     <div className="profile-danger-zone">
                                         <div>
                                             <strong id="exclusao-conta-titulo">
@@ -782,7 +794,7 @@ export default function Profile(){
                                         </button>
                                     </div>
 
-                                    {solicitarExclusaoMutation.isSuccess && (
+                                    {mostrarFeedbackExclusao && solicitarExclusaoMutation.isSuccess && (
                                         <p
                                             className="dashboard-feedback dashboard-feedback-success"
                                             role="status"
@@ -792,7 +804,7 @@ export default function Profile(){
                                         </p>
                                     )}
 
-                                    {solicitarExclusaoMutation.isError && (
+                                    {mostrarFeedbackExclusao && solicitarExclusaoMutation.isError && (
                                         <p
                                             className="dashboard-feedback dashboard-feedback-error"
                                             role="alert"

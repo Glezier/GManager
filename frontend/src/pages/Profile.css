@@ -378,6 +378,15 @@
   display: block;
 }
 
+.profile-account-deletion {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.profile-account-deletion > .dashboard-feedback {
+  margin: 0;
+}
+
 .profile-danger-zone {
   margin-top: 18px;
   padding: 18px;
