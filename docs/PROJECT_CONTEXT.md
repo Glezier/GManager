@@ -97,6 +97,7 @@ Garantir que todos retornam dado limpo ou null, e não result do pg
 - ver se pode apagar pastas do desktop mudando a referencia delas pro local
 - responder mensagens no support como support mesmo e nao como email
 - ver esse monte de docs que tem
+- avaliar casos de perda de acesso a email de usuarios possivelmente com revalidação no sistema
 
 ### Fase 3: Testes
 - testes de carga
